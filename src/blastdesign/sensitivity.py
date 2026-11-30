@@ -185,7 +185,11 @@ def build_gole_gohar_diameter_sensitivity_table(
     The retained comparison window is greater than 180 mm through 311 mm.
     It selects the Lopez Jimeno large-hole branch. Rustan (1992), Eq. 22,
     reports 89–381 mm; 311 mm remains this study's historical upper limit.
-    
+
+    Supplemental model_source_scope attributes flag sampled Tatiya values
+    outside the 25–304 mm interval reported in the article's abstract.
+    These attributes cover that diameter check only and are lost in CSV.
+
     The comparison window is not a universal model-validation domain.
     """
 
@@ -300,8 +304,31 @@ def build_gole_gohar_diameter_sensitivity_table(
         "The historical comparison window is greater than 180 mm through 311 "
         "mm and selects the Lopez Jimeno large-hole branch. Rustan (1992), "
         "Eq. 22, reports 89–381 mm; 311 mm is the retained study limit. The "
-        "window is not a universal validation domain for all models."
+        "Tatiya–Al-Ajmi abstract reports 25–304 mm; sampled values outside "
+        "that interval are listed in model_source_scope. The window is not "
+        "a universal validation domain for all models."
     )
+    result.attrs["model_source_scope"] = {
+        "CONV_TATIYA": {
+            "parameter": "hole_diameter_mm",
+            "reported_interval_mm": {
+                "minimum": 25.0,
+                "maximum": 304.0,
+            },
+            "sampled_values_outside_reported_interval_mm": [
+                diameter for diameter in diameters
+                if not 25.0 <= diameter <= 304.0
+            ],
+            "source_doi": "10.1080/13895260008953310",
+            "evidence_basis": "authors_institutional_abstract",
+            "interpretation_warning": (
+                "Diameter membership alone does not establish applicability "
+                "or validation. The abstract reports ANFO and limestone "
+                "trials; the original article's full text remains unchecked. "
+                "This metadata is not a complete seven-model scope audit."
+            ),
+        },
+    }
 
     return result
 

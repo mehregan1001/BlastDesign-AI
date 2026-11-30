@@ -6,6 +6,10 @@ All notable changes to BlastDesign-AI will be documented in this file.
 
 ### Added
 
+- Tatiya source-page audit verifying all three coefficient sets and metric units in the author's 2013 book, with explicit limits on access to the original 2000 article.
+- Supplemental Tatiya diameter-scope metadata flagging actual samples outside the abstract-reported 25-304 mm interval, including the retained 311 mm default sample.
+- Source-transcription and custom-grid boundary regression checks for the Tatiya follow-up.
+
 - Visually checked Konya source-page audit and regression against FHWA worked Example 6.2.
 
 - Seven-model diameter and burden definition audit recording evidence and unresolved source definitions.
@@ -24,11 +28,13 @@ All notable changes to BlastDesign-AI will be documented in this file.
 
 ### Changed
 
+- Clarified Tatiya's ANFO, limestone, diameter-scope, and scalar-function limits while retaining equations, numerical artifacts, public interfaces, and historical sampling grids.
+
 - Clarified charge-diameter assumptions in the Konya docstrings while preserving numerical equations, public arguments, and saved research outputs.
 
 - Clarified the interpretation of legacy ensemble statistics while source quantity harmonization remains incomplete.
 
-- Updated the current documented test count to 242 after the complete suite passed, including 228 passing subtests.
+- Updated the current documented test count to 250 after the complete suite passed, including 228 passing subtests.
 
 ## [1.0.0] - 2026-10-14
 

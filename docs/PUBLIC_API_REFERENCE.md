@@ -531,3 +531,19 @@ diameter-comparison grid and input window stay unchanged.
 See [the Rustan source-page audit](RUSTAN_SOURCE_AUDIT.md) for the printed evidence
 and the conflicting Figure 5 label. No new predictive-validation claim is made.
 <!-- END RUSTAN SOURCE REVIEW -->
+
+## Tatiya diameter-scope diagnostic (Unreleased)
+
+`build_gole_gohar_diameter_sensitivity_table()` retains its input window, default
+grid, columns, and numbers. Supplemental
+`table.attrs["model_source_scope"]["CONV_TATIYA"]` records the abstract-reported
+25-304 mm interval, actual sampled values outside it, DOI, evidence basis, and
+interpretation warning. The default outside list is `[311.0]`. This is not a
+complete seven-model applicability screen; empty outside lists do not certify
+validation. CSV discards these attributes.
+
+`tatiya_al_ajmi_burden()` still accepts positive diameters without screening
+that interval. Tatiya (2013), printed p. 705, supports its coefficients and
+metre conversion; it does not establish applicability to a new deposit.
+See [the source audit](TATIYA_SOURCE_AUDIT.md). Public signatures, the v1.0
+baseline, and `RESEARCH_COMPARATOR_ONLY` are preserved.

@@ -121,6 +121,17 @@ See [the Rustan source-page audit](docs/RUSTAN_SOURCE_AUDIT.md) for the verified
 page readings, compatibility implications, and interpretation limits.
 <!-- END RUSTAN SOURCE REVIEW -->
 
+### Tatiya-Al-Ajmi source scope
+
+Tatiya's 2013 book, printed p. 705, confirms the three reconstructed coefficient
+sets and their metric units. The 2000 article's institutional abstract reports
+25-304 mm, ANFO, and limestone trials. The historical **311 mm** sample therefore
+exceeds that reported diameter scope. The diameter-table builder flags such
+samples in `table.attrs["model_source_scope"]["CONV_TATIYA"]`; CSV exports do not
+retain these attributes. Equations and historical numbers are unchanged.
+An in-range diameter does not establish applicability or validation. See the
+[Tatiya source audit](docs/TATIYA_SOURCE_AUDIT.md) for evidence and access limits.
+
 ## Controlled UCS sensitivity analysis
 
 The project includes a deterministic one-factor analysis of uniaxial compressive strength while the other reconstructed Gole Gohar inputs remain fixed.
@@ -417,7 +428,7 @@ The software includes:
 - A documented public Python package interface.
 - A command-line report validator.
 - Automated checks for unsupported recommendations and inconsistent model outputs.
-- A full test suite with **242 passing tests**.
+- A full test suite with **250 passing tests**.
 
 ## Run the automated tests
 
@@ -432,7 +443,7 @@ python -m pytest -v
 Expected result:
 
 ```text
-242 passed, 228 subtests passed
+250 passed, 228 subtests passed
 ```
 ## Regenerate the integrity manifest
 

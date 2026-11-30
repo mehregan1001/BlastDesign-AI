@@ -19,6 +19,18 @@ It is a deterministic one-factor-at-a-time comparison. It is not a global sensit
 | Explosive type | ANFO |
 | Ash burden ratio | 25 |
 
+## Source-scope qualification
+
+This retained computational interval is not shared source coverage for all
+seven models. The Tatiya-Al-Ajmi article's institutional abstract reports
+25-304 mm, making its **311 mm** output an extrapolation relative to that
+reported interval. The table builder records this in
+`attrs["model_source_scope"]["CONV_TATIYA"]`; CSV does not preserve attributes.
+The historical table, figure, and statistics are retained. In-range membership
+alone does not establish validation. See the [Tatiya audit](TATIYA_SOURCE_AUDIT.md)
+and [definition audit](BURDEN_QUANTITY_AUDIT.md) before interpreting the spread
+as disagreement about an identical engineering target.
+
 ## Results
 
 ![Diameter sensitivity comparison](figures/diameter_sensitivity_comparison.png)

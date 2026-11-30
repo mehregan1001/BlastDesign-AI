@@ -133,7 +133,12 @@ def rustan_applicability(hole_diameter_mm) -> str:
 
 
 def tatiya_al_ajmi_coefficients(ucs_mpa) -> dict:
-    """Return ANFO coefficients for the Tatiya–Al-Ajmi quadratic."""
+    """Return the ANFO coefficients reproduced by Tatiya (2013), p. 705.
+
+    Eq. 17.17 uses hole diameter and burden in metres. The coefficient
+    units are 1/m for a, dimensionless for b, and metres for c.
+    This later author source does not independently validate the package.
+    """
     ucs = positive_float(ucs_mpa, "ucs_mpa")
     if ucs < 55:
         return {"strength_class": "UCS < 55 MPa", "a": -40.0, "b": 35.9, "c": 0.45}
@@ -152,7 +157,13 @@ def tatiya_al_ajmi_burden(
     ucs_mpa,
     explosive_type="ANFO",
 ) -> float:
-    """Tatiya–Al-Ajmi: B = ad² + bd + c; audited coefficients are ANFO-only."""
+    """Tatiya–Al-Ajmi: B = ad² + bd + c, with d and B in metres.
+
+    Tatiya (2013), p. 705, Eq. 17.17 reproduces these ANFO coefficients.
+    The 2000 article's institutional abstract reports 25–304 mm and trials
+    in limestone. This legacy scalar function does not screen diameter or
+    lithology; numerical acceptance does not establish source applicability.
+    """
     if not isinstance(explosive_type, str):
         raise TypeError("explosive_type must be a string.")
     if explosive_type.strip().upper() != "ANFO":

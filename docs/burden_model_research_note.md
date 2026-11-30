@@ -3,7 +3,7 @@
 **Author:** Alireza Mehregan  
 **Project:** BlastDesign-AI  
 **Research stage:** Reproducible methodological reconstruction and comparative assessment  
-**Software status:** Python package with 242 passing automated tests
+**Software status:** Python package with 250 passing automated tests
 
 ## 1. Research background
 
@@ -115,7 +115,7 @@ The project currently includes:
 - A reusable decision-contract validator.
 - An explicitly defined package interface.
 - Automated tests covering model behavior, report construction, decision safeguards, and public API consistency.
-- A complete automated test suite containing 242 passing tests.
+- A complete automated test suite containing 250 passing tests.
 - Version-controlled source code and research outputs.
 
 The automated checks include safeguards against unsupported recommendations, duplicated model identifiers, inconsistent numerical ranges, missing model information, and unsupported validation claims.
@@ -681,7 +681,7 @@ JSON sidecar preserves column units and analysis attributes.
 Automated checks cover analytical derivatives against numerical finite
 differences, ratio invariance, reference reproduction, complete grid
 structure, input validation, metadata, and saved-data consistency.
-The project suite currently passes 242 tests and 228 subtests.
+The project suite currently passes 250 tests and 228 subtests.
 
 The analysis retains `RESEARCH_COMPARATOR_ONLY` and provides no
 operational burden recommendation.
@@ -740,3 +740,25 @@ differences have not been separated. A/B/C tiers do not certify quantity
 equivalence. See the [definition audit](BURDEN_QUANTITY_AUDIT.md).
 Historical results are retained; `RESEARCH_COMPARATOR_ONLY` still applies.
 <!-- END BURDEN QUANTITY AUDIT -->
+
+## Tatiya-Al-Ajmi coefficient and diameter-scope follow-up
+
+Visual inspection of Tatiya (2013), printed p. 705, Eq. 17.17 confirms the
+three coefficient sets and the use of metres for hole diameter and burden.
+This is a later author account; the full 2000 article remains unchecked.
+The original article's institutional abstract reports 25-304 mm, ANFO,
+and limestone trials. Its reported scope does not validate the reconstructed
+Gole Gohar reference scenario.
+
+The retained diameter sweep includes 311 mm, beyond that reported interval.
+The diameter-table builder now records that sample in
+`attrs["model_source_scope"]["CONV_TATIYA"]`. Custom grids receive the same
+diameter check against their actual values. This diagnostic covers one model
+and one source condition; it is not a complete applicability classification.
+CSV loses these attributes, so the [source audit](TATIYA_SOURCE_AUDIT.md)
+must accompany interpretation of the historical numerical tables.
+
+Equations, grids, numerical artifacts, interface schemas, and historical tiers
+are preserved. Source transcription checks and scope-boundary regressions
+extend the tests; they do not supply independent field validation or resolve
+all cross-model target definitions. `RESEARCH_COMPARATOR_ONLY` remains in force.

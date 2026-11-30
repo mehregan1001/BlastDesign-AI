@@ -152,6 +152,16 @@ The negative signs and decimal values are consistent with the thesis's Persian n
 
 The authors' university record for their 2000 article [T] identifies **25–304 mm**, ANFO, and tests at two Omani limestone operations. This verifies the publication record and reported study scope. The full article's coefficient table has not been inspected, so exact coefficient verification against that article remains open.
 
+On 30 November 2026, Tatiya's later author account [T2], printed p. 705,
+Eq. 17.17, was visually checked: it matches all three coefficient sets and
+defines hole diameter and burden in metres. Its p. 752 reference 26 points to
+the 2000 article. This advances coefficient provenance without claiming access
+to that article's full text or complete cross-model burden equivalence.
+The diameter-table builder now records sampled values outside the
+abstract-reported interval in supplemental `model_source_scope` attributes.
+The historical grid is retained; its default outside value is 311 mm. See
+[the Tatiya source audit](TATIYA_SOURCE_AUDIT.md) for the precise evidence limits.
+
 Published tests of the historical relationship do not constitute independent field validation of this Python reconstruction, its reference scenario, or its exploratory grids. Conversely, the absence of a project validation dataset should not be described as proof that the historical relationship was never tested in mines.
 
 ## Review items before changing numerical behaviour
@@ -160,7 +170,7 @@ Published tests of the historical relationship do not constitute independent fie
 |---|---|---|
 | P01 | Rustan source interval verified as 89–381 mm and helper corrected; historical grid retained | Resolved range check on printed pp. 146–147/E6–E7; source-definition harmonization remains under P02 |
 | P02 | Diameter and burden definitions require model-specific reconciliation | See [BURDEN_QUANTITY_AUDIT.md](BURDEN_QUANTITY_AUDIT.md); source completion and target harmonization remain open |
-| P03 | Tatiya diameter scope is not enforced by the function | Check the full article and decide how source applicability will be represented without silently changing the public numerical interface |
+| P03 | Tatiya coefficients checked in a later author book; diameter-table scope diagnostic added; scalar range remains unscreened | Obtain the full 2000 article and resolve burden convention, transfer conditions, and any future broader applicability interface; see [the source audit](TATIYA_SOURCE_AUDIT.md) |
 | P04 | Konya exponent 0.33 differs from a cube root | Identify the intended source edition and preserve the legacy expression unless a separately documented correction is justified |
 | P05 | Several citations stop at a secondary source or publication record | Obtain exact pages/equation or table identifiers for Ash, Bhandari–Vutukuri, López Jimeno, and both Konya versions |
 | P06 | Branch acceptance can exceed documented scenario coverage | Check small-hole charging assumptions, diameter limits, and endpoint conventions against the complete source tables |
@@ -181,5 +191,11 @@ A future correction should identify the affected source claim, retain the releas
 **[R] Original research publication.** Rustan, R. Agne, 1992. *Burden, spacing and borehole diameter at rock blasting*. International Journal of Surface Mining, Reclamation and Environment 6(3), 141–149. [DOI](https://doi.org/10.1080/09208119208944329); [LTU publication record](https://ltu.diva-portal.org/smash/record.jsf?pid=diva2:982260). Visually checked on 25 October 2026: printed pp. 146–147/E6–E7, Sections 4.2–4.3, Eqs. 18 and 22, and the Figure 5 label; [reproduction inspected](https://www.scribd.com/document/383336301/Rustan-1992). These supplied page images verify the stated range and normalization and expose the coefficient-label discrepancy; other source conditions are not certified by this two-page check.
 
 **[T] Original research publication identified.** Tatiya, R.R., and Al-Ajmi, A., 2000. *Evaluation of the Atlas Copco relation between burden and blast-hole diameter and rock strength at bench blasting — a case study*. International Journal of Surface Mining, Reclamation and Environment 14(2), 151–160. [DOI](https://doi.org/10.1080/13895260008953310); [authors' university record](https://squ.elsevierpure.com/en/publications/evaluation-of-the-atlas-copco-relation-between-burden-and-blast-h/). Publication metadata and abstract inspected; full coefficient table not inspected.
+
+**[T2] Later author account visually checked.** Tatiya, R.R., 2013.
+*Surface and Underground Excavations: Methods, Techniques and Equipment*,
+second edition, CRC Press/Balkema, ISBN 978-0-415-62119-9. Printed p. 705,
+Section 17.5.5.4, Eq. 17.17 and coefficient classes; p. 752, reference 26.
+Access copy and file hash are recorded in [the Tatiya audit](TATIYA_SOURCE_AUDIT.md).
 
 The calculations remain subject to `RESEARCH_COMPARATOR_ONLY`. This provenance review supplies neither a calibrated uncertainty interval nor an operational burden recommendation.
